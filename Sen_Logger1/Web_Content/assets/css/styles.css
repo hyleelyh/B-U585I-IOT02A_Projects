@@ -1,0 +1,24 @@
+#tof-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 50px);
+    grid-template-rows: repeat(8, 50px);
+    gap: 2px;
+    border: 1px solid #333;
+    width: 418px; /* 8*50 + 7*2 + 2*1 */
+    background-color: #333;
+}
+
+.grid-cell {
+    width: 50px;
+    height: 50px;
+    background-color: #555; /* Default color */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.stats {
+    margin-top: 10px;
+}

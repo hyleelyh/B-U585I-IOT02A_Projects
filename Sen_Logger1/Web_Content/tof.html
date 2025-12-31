@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ToF Sensor View</title>
+    <link href="assets/css/styles.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet"> <!-- Our new stylesheet -->
+</head>
+<body>
+    <div class="container">
+        <h1>VL53L5CX Time-of-Flight Sensor</h1>
+        <p>Real-time 8x8 Distance Map</p>
+        <div id="tof-grid">
+            <!-- JavaScript will generate 64 cells here -->
+        </div>
+        <div class="stats">
+            Timestamp: <span id="timestamp">N/A</span>
+        </div>
+        <a href="/dashboard.html">Back to Dashboard</a>
+    </div>
+
+    <!-- Our new JavaScript file -->
+    <script src="app.js"></script> 
+</body>
+</html>

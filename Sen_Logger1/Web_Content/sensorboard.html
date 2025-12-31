@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STM32 Environmental Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        
+        /* Layout for the cards */
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .card { 
+            background: white; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            padding: 20px; 
+            width: 300px; 
+        }
+        .card h2 { border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-top: 0; color: #555; }
+        
+        /* Data row styling */
+        .data-row { display: flex; justify-content: space-between; margin: 10px 0; font-size: 1.1em; }
+        .label { font-weight: bold; color: #777; }
+        .value { font-family: monospace; font-weight: bold; color: #000; }
+        
+        /* Specific colors for axes */
+        .x-axis { color: #d63031; } /* Red */
+        .y-axis { color: #0984e3; } /* Blue */
+        .z-axis { color: #00b894; } /* Green */
+        
+        #timestamp { text-align: center; color: #888; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>STM32 Sensor Dashboard</h1>
+
+    <div class="container">
+        
+        <!-- Environment Card -->
+        <div class="card">
+            <h2>Environment</h2>
+            <div class="data-row"><span class="label">Temperature:</span> <span class="value"><span id="temp-val">--</span> &deg;C</span></div>
+            <div class="data-row"><span class="label">Humidity:</span> <span class="value"><span id="hum-val">--</span> %</span></div>
+            <div class="data-row"><span class="label">Pressure:</span> <span class="value"><span id="press-val">--</span> mBar</span></div>
+        </div>
+
+        <!-- Motion: Accelerometer Card -->
+        <div class="card">
+            <h2>Accelerometer</h2>
+            <div class="data-row"><span class="label">X:</span> <span class="value x-axis" id="accel-x">--</span></div>
+            <div class="data-row"><span class="label">Y:</span> <span class="value y-axis" id="accel-y">--</span></div>
+            <div class="data-row"><span class="label">Z:</span> <span class="value z-axis" id="accel-z">--</span></div>
+        </div>
+
+        <!-- Motion: Gyroscope Card -->
+        <div class="card">
+            <h2>Gyroscope</h2>
+            <div class="data-row"><span class="label">X:</span> <span class="value x-axis" id="gyro-x">--</span></div>
+            <div class="data-row"><span class="label">Y:</span> <span class="value y-axis" id="gyro-y">--</span></div>
+            <div class="data-row"><span class="label">Z:</span> <span class="value z-axis" id="gyro-z">--</span></div>
+        </div>
+
+        <!-- Motion: Magnetometer Card -->
+        <div class="card">
+            <h2>Magnetometer</h2>
+            <div class="data-row"><span class="label">X:</span> <span class="value x-axis" id="mag-x">--</span></div>
+            <div class="data-row"><span class="label">Y:</span> <span class="value y-axis" id="mag-y">--</span></div>
+            <div class="data-row"><span class="label">Z:</span> <span class="value z-axis" id="mag-z">--</span></div>
+        </div>
+
+    </div>
+
+    <div id="timestamp">Last Update: <span id="ts-val">Waiting...</span></div>
+
+    <script src="sensorboard.js"></script>
+</body>
+</html>

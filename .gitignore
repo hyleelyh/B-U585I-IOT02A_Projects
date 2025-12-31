@@ -1,0 +1,25 @@
+# --- Critical: Ignore IDE Workspace Metadata ---
+.metadata/
+RemoteSystemsTempFiles/
+
+# --- Standard Build Artifacts (Apply to all sub-folders) ---
+/Debug/
+/Release/
+/build/
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+*.o
+*.su
+
+# --- IDE Settings inside projects (Optional) ---
+# You can keep these if you want to preserve project settings,
+# but ignore the local indexer settings
+.settings/language.settings.xml
+.launch
+
+# --- OS Junk ---
+.DS_Store
+Thumbs.db
